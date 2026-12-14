@@ -3,93 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مسيرة — معاينة الشكل</title>
+<title>مسيرة — النهاردة</title>
 <style>
-@font-face{font-family:"PlexAr";src:url("https://masira-lyart.vercel.app/fonts/plex-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"PlexAr";src:url("https://masira-lyart.vercel.app/fonts/plex-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"PlexAr";src:url("https://masira-lyart.vercel.app/fonts/plex-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"KufiAr";src:url("https://masira-lyart.vercel.app/fonts/kufi-700.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"AmiriAr";src:url("https://masira-lyart.vercel.app/fonts/amiri-400.woff2") format("woff2");font-weight:400;font-display:swap}
-:root{--bg:#FBF6EC;--ink:#123C3B;--muted:#7C8A85;--line:#E6DCCB;--rust:#A9502A;--rust2:#C4683A;--gold:#D6A860;--surface:#FFFFFF;--flat:#EAE5DB;--shadow:0 18px 40px rgba(18,60,59,.10),0 2px 6px rgba(18,60,59,.06);--r-card:22px;--r-btn:14px;--s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px}
+@font-face{font-family:"PlexAr";src:url("https://masira-lyart.vercel.app/fonts/plex-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"PlexAr";src:url("https://masira-lyart.vercel.app/fonts/plex-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"PlexAr";src:url("https://masira-lyart.vercel.app/fonts/plex-Bold.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"KufiAr";src:url("https://masira-lyart.vercel.app/fonts/kufi-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"AmiriAr";src:url("https://masira-lyart.vercel.app/fonts/amiri-400.woff2") format("woff2");font-weight:400}
+:root{--cream:#FBF6EC;--ink:#123C3B;--deep:#0F3D3E;--muted:#7C8A85;--line:#EDE4D4;--rust:#B4532A;--rust2:#C4683A;--gold:#E0BE84;--shadow:0 18px 40px rgba(18,60,59,.10),0 2px 6px rgba(18,60,59,.05)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(1200px 600px at 85% -10%,#E8D6B4 0%,transparent 60%),radial-gradient(900px 500px at 5% 20%,#CFE7E1 0%,transparent 55%),radial-gradient(900px 600px at 50% 110%,#F3D9C6 0%,transparent 60%),var(--bg);min-height:100vh;font-family:"PlexAr",system-ui,sans-serif;color:var(--ink);display:flex;flex-wrap:wrap;gap:var(--s6);justify-content:center;align-items:flex-start;padding:var(--s6) var(--s4) 80px}
-.phone{width:390px;height:844px;border-radius:44px;background:var(--bg);position:relative;box-shadow:0 40px 80px rgba(18,60,59,.18),0 0 0 10px #14201F,0 0 0 11px #2A3A38;overflow:hidden;display:flex;flex-direction:column}
-.phone::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 80% -6%,rgba(232,214,180,.9) 0%,transparent 58%),radial-gradient(520px 380px at 0% 18%,rgba(207,231,225,.85) 0%,transparent 60%),radial-gradient(600px 420px at 40% 108%,rgba(243,217,198,.75) 0%,transparent 62%)}
-.screen{position:relative;height:100%;display:flex;flex-direction:column;padding:0 24px}
-.top{height:54px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500}
-.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.25;margin-inline-start:4px}
-.start{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);text-align:center}
-.appicon{width:92px;height:92px;border-radius:26px;background:linear-gradient(160deg,#17494A,#0F3334);box-shadow:0 16px 30px rgba(18,60,59,.28),inset 0 1px 0 rgba(255,255,255,.12);display:grid;place-items:center}
-.brand{font-family:"KufiAr",sans-serif;font-size:44px;line-height:1}
-.tag{font-size:16px;color:var(--muted);margin-top:10px}
-.verse{max-width:300px;margin-top:var(--s4)}
-.verse p{font-family:"AmiriAr",serif;font-size:25px;line-height:1.75}
-.verse small{display:block;margin-top:10px;font-size:12.5px;color:#9A8A76}
-.actions{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:var(--s5)}
-.btn{height:52px;border-radius:var(--r-btn);border:0;font-family:inherit;font-size:16.5px;font-weight:700;display:grid;place-items:center;cursor:pointer}
-.btn.primary{color:#FFF7EB;background:linear-gradient(180deg,var(--rust2),var(--rust));box-shadow:0 10px 22px rgba(169,80,42,.28)}
-.btn.ghost{color:var(--ink);background:var(--flat);font-weight:500}
-.dl{margin-top:18px;font-size:14.5px;font-weight:500;color:var(--rust);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer;background:none;border:0;font-family:inherit}
-.foot{margin-top:auto;padding-bottom:26px;text-align:center;font-size:11px;line-height:1.9;color:#A69C8C}
-.hey{padding:6px 0 18px}
-.hey h1{font-family:"KufiAr",sans-serif;font-size:25px;font-weight:700}
-.hey span{font-size:12.5px;color:var(--muted)}
-.card{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);border:1px solid rgba(230,220,203,.7)}
-.read{padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between}
-.read .txt{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.eyebrow{font-size:12px;color:var(--muted);font-weight:500}
-.read h2{font-family:"KufiAr",sans-serif;font-size:26px}
-.meta{font-size:12px;color:var(--muted)}
-.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;background:conic-gradient(var(--rust) 0 68%,#EDE6D8 68% 100%)}
-.ring i{width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-style:normal}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.tile{padding:16px;display:flex;flex-direction:column;gap:6px}
-.tile b{font-family:"KufiAr",sans-serif;font-size:19px}
-.tile small{font-size:12px;color:var(--muted)}
-.tile .warn{color:var(--rust);font-weight:500}
-.plan{margin-top:12px;padding:18px 20px}
-.plan .head{display:flex;justify-content:space-between;align-items:baseline}
-.plan h3{font-family:"KufiAr",sans-serif;font-size:18px}
-.plan .count{font-size:12px;color:var(--muted)}
-.track{height:8px;border-radius:99px;background:#EDE6D8;margin-top:14px;overflow:hidden}
-.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rust2),var(--rust));width:40%}
-.plan .next{font-size:12.5px;color:var(--muted);margin-top:12px}
-.quiz{margin-top:12px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
-.quiz h3{font-family:"KufiAr",sans-serif;font-size:19px}
-.quiz small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
-.pill{height:38px;padding:0 22px;border-radius:12px;border:0;background:linear-gradient(180deg,var(--rust2),var(--rust));color:#FFF7EB;font-family:inherit;font-weight:700;font-size:14px;box-shadow:0 8px 16px rgba(169,80,42,.24)}
-.tabbar{margin:auto 0 18px;height:66px;border-radius:24px;background:rgba(255,255,255,.92);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center;font-size:11px}
-.tabbar div{display:flex;flex-direction:column;gap:6px;align-items:center;color:#9AA6A1}
-.tabbar div.on{color:var(--rust);font-weight:700}
-.tabbar em{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:block}
-.caption{width:100%;text-align:center;font-size:13px;color:#8A8172;margin-top:8px}
+body{background:radial-gradient(1100px 600px at 90% -10%,#E9D9BC 0%,transparent 60%),radial-gradient(900px 520px at 0% 12%,#D3E9E3 0%,transparent 58%),radial-gradient(800px 520px at 50% 112%,#F3DAC8 0%,transparent 62%),var(--cream);font-family:"PlexAr",system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:48px 20px 80px}
+.phone{width:390px;height:844px;border-radius:44px;background:var(--cream);box-shadow:0 40px 80px rgba(18,60,59,.18),0 0 0 10px #14201F,0 0 0 11px #2A3A38;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.screen{height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.screen::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 380px at 85% -8%,rgba(233,217,188,.95),transparent 62%),radial-gradient(520px 340px at 0% 14%,rgba(211,233,227,.85),transparent 60%);pointer-events:none}
+.hd{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 20px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(160deg,#17494A,#0E3233);display:grid;place-items:center;box-shadow:0 8px 18px rgba(18,60,59,.22)}
+.brand b{font-family:"KufiAr";font-size:15px;font-weight:700}
+.icobtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.6);box-shadow:0 4px 10px rgba(18,60,59,.08)}
+.icobtn.solid{background:rgba(255,255,255,.9)}
+.hdr-actions{display:flex;gap:8px}
+.head{padding:22px 20px 14px;position:relative}
+.head small{font-size:12.5px;color:var(--muted)}
+.head h1{font-family:"KufiAr";font-size:34px;line-height:1.15;margin-top:6px;letter-spacing:-.2px}
+.verse{margin:0 20px;background:linear-gradient(165deg,#134142,#0D3637);border-radius:26px;padding:18px 20px 16px;box-shadow:0 20px 40px rgba(13,54,55,.28),inset 0 1px 0 rgba(255,255,255,.10);position:relative;overflow:hidden}
+.verse::after{content:"";position:absolute;top:-40%;left:-10%;width:70%;height:120%;background:radial-gradient(closest-side,rgba(224,190,132,.16),transparent);pointer-events:none}
+.vlabel{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--gold);opacity:.92}
+.vlabel i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:block}
+.verse p{font-family:"AmiriAr";font-size:21px;line-height:1.95;color:#FFF3DE;text-align:center;margin:12px 0 16px}
+.vfoot{display:flex;align-items:center;justify-content:space-between}
+.ref{font-size:11.5px;color:rgba(224,190,132,.85)}
+.share{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,243,222,.28);background:rgba(255,255,255,.06);color:#FFF3DE;font-size:12px;font-family:inherit;font-weight:500}
+.sheet{margin:auto 0 0;background:rgba(255,255,255,.96);border-radius:30px 30px 0 0;padding:20px 20px 0;box-shadow:0 -14px 40px rgba(18,60,59,.10);position:relative}
+.sheet-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sheet-head h2{font-family:"KufiAr";font-size:19px}
+.sheet-head span{font-size:11.5px;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:#EFE7D8;margin:14px 0 10px;position:relative}
+.bar i{position:absolute;inset-inline-end:0;top:0;height:100%;width:88%;border-radius:99px;background:linear-gradient(90deg,#D89A6E,var(--rust))}
+.bar u{position:absolute;top:50%;transform:translate(50%,-50%);width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(180,83,42,.9);inset-inline-end:12%}
+.note{font-size:12.5px;line-height:1.8;color:#5C6B66}
+.cta{width:100%;height:52px;margin-top:14px;border:0;border-radius:16px;font-family:inherit;font-size:16px;font-weight:700;color:#FFF7EB;background:linear-gradient(180deg,var(--rust2),var(--rust));box-shadow:0 12px 24px rgba(180,83,42,.26)}
+.links{display:flex;gap:10px;margin-top:10px}
+.links button{flex:1;height:44px;border-radius:14px;border:1px solid var(--line);background:#FBF7EE;font-family:inherit;font-size:13px;font-weight:500;color:#3E5450}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:2px;padding:12px 10px 16px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.9) 30%);position:relative}
+.tab{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#8E9A95}
+.tab.on{color:var(--rust);font-weight:700}
+.tab .bulb{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 10px 22px rgba(180,83,42,.22);display:grid;place-items:center;margin-bottom:-4px;transform:translateY(-10px)}
+.caption{width:100%;text-align:center;font-size:12.5px;color:#8A8172}
 </style>
 </head>
 <body>
 <div>
-  <div class="phone"><div class="screen">
-    <div class="top"><span>9:41</span><span class="dots"><span></span><span></span><span></span><span></span></span></div>
-    <div class="start">
-      <div class="appicon"><svg width="46" height="46" viewBox="0 0 46 46" fill="none"><path d="M23 9v13" stroke="#E2BA78" stroke-width="4.5" stroke-linecap="round"/><path d="M16.5 14.5h13" stroke="#E2BA78" stroke-width="4.5" stroke-linecap="round"/><path d="M23 24c-3 3.5-4.5 5.5-4 8 .4 2 2.5 2.6 4 1.4 1.6 1.2 3.6.6 4-1.4.5-2.5-1-4.5-4-8z" fill="#F2E4C9"/></svg></div>
-      <div><div class="brand">مسيرة</div><div class="tag">بيه تبتدي وبيه تكمّل</div></div>
-      <div class="verse"><p>تَلَذَّذْ بِالرَّبِّ فَهُوَ يُعْطِيكَ سُؤْلَ قَلْبِكَ.</p><small>مزمور ٣٧: ٤</small></div>
-      <div class="actions"><button class="btn primary">سجّل حساب</button><button class="btn ghost">ادخل بدون حساب</button><button class="dl">نزّل التطبيق</button></div>
+<div class="phone"><div class="screen">
+  <div class="hd">
+    <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v7M9 6.5h6" stroke="#E0BE84" stroke-width="2.2" stroke-linecap="round"/><path d="M12 13c-1.7 2-2.6 3.2-2.3 4.6.2 1.1 1.4 1.5 2.3.8.9.7 2.1.3 2.3-.8.3-1.4-.6-2.6-2.3-4.6z" fill="#F1E2C8"/></svg></span><b>مسيرة</b></div>
+    <div class="hdr-actions"><span class="icobtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#123C3B" stroke-width="1.7"><circle cx="12" cy="8.5" r="3.2"/><path d="M5.5 19c1.4-3 3.7-4.4 6.5-4.4s5.1 1.4 6.5 4.4" stroke-linecap="round"/></svg></span><span class="icobtn solid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#123C3B" stroke-width="1.7"><path d="M15.5 4.5a7.5 7.5 0 1 0 4 11 8.5 8.5 0 0 1-4-11z" stroke-linejoin="round"/></svg></span></div>
+  </div>
+  <div class="head"><small>صباح الخير. النعمة معاك من أول اليوم</small><h1>النهاردة</h1></div>
+  <div class="verse">
+    <span class="vlabel"><i></i>آية قبل ما ننام</span>
+    <p>لِأَجْمَلِ لِبَاسِي صَحِبْتُ، لِأُعْطِيهِمْ<br>جَمَالًا عِوَضًا عَنِ الرَّمَادِ، وَدُهْنَ<br>فَرَحٍ عِوَضًا عَنِ النَّوْحِ، وَرِدَاءَ تَسْبِيحٍ<br>عِوَضًا عَنِ الرُّوحِ الْيَائِسَةِ، فَيُدْعَوْنَ<br>أَشْجَارَ الْبِرِّ، غَرْسَ الرَّبِّ لِلتَّمْجِيدِ.</p>
+    <div class="vfoot"><span class="ref">إشعياء ٦١: ١٠</span><button class="share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><circle cx="9" cy="11" r="1.6"/><path d="M5 17l4.5-4 3 2.5L17 11l2 2.5" stroke-linecap="round"/></svg>حوّلها لصورة</button></div>
+  </div>
+  <div class="sheet">
+    <div class="sheet-head"><h2>صوم الميلاد</h2><span>اليوم ٣٠ من ٣٤ في التقويم</span></div>
+    <div class="bar"><i></i><u></u></div>
+    <p class="note">إنت وصلت لقراية اليوم ٣٠. ١٩ يوم عدّوا. كمّل من هنا، مفيش مشكلة.</p>
+    <button class="cta">قرأت النهاردة</button>
+    <div class="links"><button>علم إن اللي فات اتقرا</button><button>افتح رحلة الصوم</button></div>
+    <div class="tabbar">
+      <div class="tab on"><span class="bulb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4532A" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" stroke-linecap="round"/></svg></span>النهاردة</div>
+      <div class="tab"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5h6.5v13H4zM13.5 5.5H20v13h-6.5z" stroke-linejoin="round"/></svg>اقرأ</div>
+      <div class="tab"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4v9M9 6.5h6" stroke-linecap="round"/><path d="M12 13c-1.5 1.8-2.3 2.9-2 4.1.2 1 1.3 1.3 2 .7.7.6 1.8.3 2-.7.3-1.2-.5-2.3-2-4.1z"/><path d="M6 20h12" stroke-linecap="round"/></svg>صلّي</div>
+      <div class="tab"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6c.3-.9 1.1-1.4 2.2-1.4 1.3 0 2.2.7 2.2 1.8 0 1-.7 1.4-1.7 1.9-.8.4-1.1.8-1.1 1.5"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>افهم</div>
+      <div class="tab"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="9" r="3"/><path d="M4 18.5c.8-2.2 2.6-3.3 5-3.3s4.2 1.1 5 3.3" stroke-linecap="round"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M15.5 15.6c2 .1 3.4 1 4 3" stroke-linecap="round"/></svg>الناس</div>
     </div>
-    <div class="foot">كنيسة مار جرجس - عزبة رفائيل<br>جميع الحقوق محفوظة</div>
-  </div></div>
-  <div class="caption">شاشة البداية</div>
-</div>
-<div>
-  <div class="phone"><div class="screen">
-    <div class="top"><span>9:41</span><span class="dots"><span></span><span></span><span></span><span></span></span></div>
-    <div class="hey"><h1>أهلاً يا أبانوب</h1><span>الأحد ١٤ ديسمبر</span></div>
-    <div class="card read"><div class="txt"><span class="eyebrow">قراءة النهاردة</span><h2>مزمور ٣٧</h2><span class="meta">٩ آيات · ٤ دقايق</span></div><div class="ring"><i>٦٨٪</i></div></div>
-    <div class="row2"><div class="card tile"><small>صلاة الساعة</small><b>التاسعة</b><small class="warn">بعد ٢٠ دقيقة</small></div><div class="card tile"><small>القداس</small><b>بكرة ٧:٠٠</b><small>الكنيسة الكبيرة</small></div></div>
-    <div class="card plan"><div class="head"><h3>خطتي</h3><span class="count">يوم ١٢ من ٣٠</span></div><div class="track"><i></i></div><div class="next">النهاردة: تكوين ١٢ - ١٥</div></div>
-    <div class="card quiz"><div><h3>مسابقة الأسبوع</h3><small>٣ أسئلة عن رحلة الخروج</small></div><button class="pill">ابدأ</button></div>
-    <div class="tabbar"><div class="on"><em></em>الرئيسية</div><div><em></em>الكتاب</div><div><em></em>خطتي</div><div><em></em>الفصل</div></div>
-  </div></div>
-  <div class="caption">الرئيسية</div>
+  </div>
+</div></div>
+<div class="caption">النهاردة — نسخة معدّلة على شاشتكم</div>
 </div>
 </body>
 </html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسيرة — معاينة الشكل</title>
+<style>
+@font-face{font-family:"PlexAr";src:url("https://masira-lyart.vercel.app/fonts/plex-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url("https://masira-lyart.vercel.app/fonts/plex-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PlexAr";src:url("https://masira-lyart.vercel.app/fonts/plex-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"KufiAr";src:url("https://masira-lyart.vercel.app/fonts/kufi-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"AmiriAr";src:url("https://masira-lyart.vercel.app/fonts/amiri-400.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--bg:#FBF6EC;--ink:#123C3B;--muted:#7C8A85;--line:#E6DCCB;--rust:#A9502A;--rust2:#C4683A;--gold:#D6A860;--surface:#FFFFFF;--flat:#EAE5DB;--shadow:0 18px 40px rgba(18,60,59,.10),0 2px 6px rgba(18,60,59,.06);--r-card:22px;--r-btn:14px;--s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 85% -10%,#E8D6B4 0%,transparent 60%),radial-gradient(900px 500px at 5% 20%,#CFE7E1 0%,transparent 55%),radial-gradient(900px 600px at 50% 110%,#F3D9C6 0%,transparent 60%),var(--bg);min-height:100vh;font-family:"PlexAr",system-ui,sans-serif;color:var(--ink);display:flex;flex-wrap:wrap;gap:var(--s6);justify-content:center;align-items:flex-start;padding:var(--s6) var(--s4) 80px}
+.phone{width:390px;height:844px;border-radius:44px;background:var(--bg);position:relative;box-shadow:0 40px 80px rgba(18,60,59,.18),0 0 0 10px #14201F,0 0 0 11px #2A3A38;overflow:hidden;display:flex;flex-direction:column}
+.phone::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 80% -6%,rgba(232,214,180,.9) 0%,transparent 58%),radial-gradient(520px 380px at 0% 18%,rgba(207,231,225,.85) 0%,transparent 60%),radial-gradient(600px 420px at 40% 108%,rgba(243,217,198,.75) 0%,transparent 62%)}
+.screen{position:relative;height:100%;display:flex;flex-direction:column;padding:0 24px}
+.top{height:54px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500}
+.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.25;margin-inline-start:4px}
+.start{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);text-align:center}
+.appicon{width:92px;height:92px;border-radius:26px;background:linear-gradient(160deg,#17494A,#0F3334);box-shadow:0 16px 30px rgba(18,60,59,.28),inset 0 1px 0 rgba(255,255,255,.12);display:grid;place-items:center}
+.brand{font-family:"KufiAr",sans-serif;font-size:44px;line-height:1}
+.tag{font-size:16px;color:var(--muted);margin-top:10px}
+.verse{max-width:300px;margin-top:var(--s4)}
+.verse p{font-family:"AmiriAr",serif;font-size:25px;line-height:1.75}
+.verse small{display:block;margin-top:10px;font-size:12.5px;color:#9A8A76}
+.actions{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:var(--s5)}
+.btn{height:52px;border-radius:var(--r-btn);border:0;font-family:inherit;font-size:16.5px;font-weight:700;display:grid;place-items:center;cursor:pointer}
+.btn.primary{color:#FFF7EB;background:linear-gradient(180deg,var(--rust2),var(--rust));box-shadow:0 10px 22px rgba(169,80,42,.28)}
+.btn.ghost{color:var(--ink);background:var(--flat);font-weight:500}
+.dl{margin-top:18px;font-size:14.5px;font-weight:500;color:var(--rust);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer;background:none;border:0;font-family:inherit}
+.foot{margin-top:auto;padding-bottom:26px;text-align:center;font-size:11px;line-height:1.9;color:#A69C8C}
+.hey{padding:6px 0 18px}
+.hey h1{font-family:"KufiAr",sans-serif;font-size:25px;font-weight:700}
+.hey span{font-size:12.5px;color:var(--muted)}
+.card{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);border:1px solid rgba(230,220,203,.7)}
+.read{padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.read .txt{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.eyebrow{font-size:12px;color:var(--muted);font-weight:500}
+.read h2{font-family:"KufiAr",sans-serif;font-size:26px}
+.meta{font-size:12px;color:var(--muted)}
+.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;background:conic-gradient(var(--rust) 0 68%,#EDE6D8 68% 100%)}
+.ring i{width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-style:normal}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tile{padding:16px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-family:"KufiAr",sans-serif;font-size:19px}
+.tile small{font-size:12px;color:var(--muted)}
+.tile .warn{color:var(--rust);font-weight:500}
+.plan{margin-top:12px;padding:18px 20px}
+.plan .head{display:flex;justify-content:space-between;align-items:baseline}
+.plan h3{font-family:"KufiAr",sans-serif;font-size:18px}
+.plan .count{font-size:12px;color:var(--muted)}
+.track{height:8px;border-radius:99px;background:#EDE6D8;margin-top:14px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rust2),var(--rust));width:40%}
+.plan .next{font-size:12.5px;color:var(--muted);margin-top:12px}
+.quiz{margin-top:12px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+.quiz h3{font-family:"KufiAr",sans-serif;font-size:19px}
+.quiz small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.pill{height:38px;padding:0 22px;border-radius:12px;border:0;background:linear-gradient(180deg,var(--rust2),var(--rust));color:#FFF7EB;font-family:inherit;font-weight:700;font-size:14px;box-shadow:0 8px 16px rgba(169,80,42,.24)}
+.tabbar{margin:auto 0 18px;height:66px;border-radius:24px;background:rgba(255,255,255,.92);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center;font-size:11px}
+.tabbar div{display:flex;flex-direction:column;gap:6px;align-items:center;color:#9AA6A1}
+.tabbar div.on{color:var(--rust);font-weight:700}
+.tabbar em{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:block}
+.caption{width:100%;text-align:center;font-size:13px;color:#8A8172;margin-top:8px}
+</style>
+</head>
+<body>
+<div>
+  <div class="phone"><div class="screen">
+    <div class="top"><span>9:41</span><span class="dots"><span></span><span></span><span></span><span></span></span></div>
+    <div class="start">
+      <div class="appicon"><svg width="46" height="46" viewBox="0 0 46 46" fill="none"><path d="M23 9v13" stroke="#E2BA78" stroke-width="4.5" stroke-linecap="round"/><path d="M16.5 14.5h13" stroke="#E2BA78" stroke-width="4.5" stroke-linecap="round"/><path d="M23 24c-3 3.5-4.5 5.5-4 8 .4 2 2.5 2.6 4 1.4 1.6 1.2 3.6.6 4-1.4.5-2.5-1-4.5-4-8z" fill="#F2E4C9"/></svg></div>
+      <div><div class="brand">مسيرة</div><div class="tag">بيه تبتدي وبيه تكمّل</div></div>
+      <div class="verse"><p>تَلَذَّذْ بِالرَّبِّ فَهُوَ يُعْطِيكَ سُؤْلَ قَلْبِكَ.</p><small>مزمور ٣٧: ٤</small></div>
+      <div class="actions"><button class="btn primary">سجّل حساب</button><button class="btn ghost">ادخل بدون حساب</button><button class="dl">نزّل التطبيق</button></div>
+    </div>
+    <div class="foot">كنيسة مار جرجس - عزبة رفائيل<br>جميع الحقوق محفوظة</div>
+  </div></div>
+  <div class="caption">شاشة البداية</div>
+</div>
+<div>
+  <div class="phone"><div class="screen">
+    <div class="top"><span>9:41</span><span class="dots"><span></span><span></span><span></span><span></span></span></div>
+    <div class="hey"><h1>أهلاً يا أبانوب</h1><span>الأحد ١٤ ديسمبر</span></div>
+    <div class="card read"><div class="txt"><span class="eyebrow">قراءة النهاردة</span><h2>مزمور ٣٧</h2><span class="meta">٩ آيات · ٤ دقايق</span></div><div class="ring"><i>٦٨٪</i></div></div>
+    <div class="row2"><div class="card tile"><small>صلاة الساعة</small><b>التاسعة</b><small class="warn">بعد ٢٠ دقيقة</small></div><div class="card tile"><small>القداس</small><b>بكرة ٧:٠٠</b><small>الكنيسة الكبيرة</small></div></div>
+    <div class="card plan"><div class="head"><h3>خطتي</h3><span class="count">يوم ١٢ من ٣٠</span></div><div class="track"><i></i></div><div class="next">النهاردة: تكوين ١٢ - ١٥</div></div>
+    <div class="card quiz"><div><h3>مسابقة الأسبوع</h3><small>٣ أسئلة عن رحلة الخروج</small></div><button class="pill">ابدأ</button></div>
+    <div class="tabbar"><div class="on"><em></em>الرئيسية</div><div><em></em>الكتاب</div><div><em></em>خطتي</div><div><em></em>الفصل</div></div>
+  </div></div>
+  <div class="caption">الرئيسية</div>
+</div>
+</body>
+</html>
